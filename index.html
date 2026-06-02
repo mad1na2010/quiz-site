@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Test | Bilim sinov platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>IT Test</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Asosiy</a>
+                <a href="#sections" class="nav-link">Bo'limlar</a>
+                <a href="#results" class="nav-link">Natijalar</a>
+                <a href="#leaderboard-section" class="nav-link">Reyting</a>
+            </div>
+            <div class="nav-right">
+                <button class="nav-login-btn" id="navLoginBtn">
+                    <i class="fas fa-user"></i>
+                    <span class="login-text" id="loginText">Kirish</span>
+                </button>
+                <button class="theme-toggle-nav" id="themeToggleNav">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-circle"></i> Profil ma'lumotlari</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ismingiz</label>
+                    <input type="text" id="firstName" placeholder="Ismingizni kiriting">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Familiyangiz</label>
+                    <input type="text" id="lastName" placeholder="Familiyangizni kiriting">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Guruhingiz</label>
+                    <select id="groupSelect">
+                        <option value="" disabled selected>Guruhingizni tanlang</option>
+                        <option value="9.3-guruh">9.3-guruh</option>
+                        <option value="9.5-guruh">9.5-guruh</option>
+                        <option value="9.7-guruh">9.7-guruh</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveProfile">
+                    <i class="fas fa-check"></i> Profilni saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-circle"></i> Mening profilim</h2>
+                <button class="close-modal" id="closeProfileModal">&times;</button>
+            </div>
+            <div class="modal-body" id="profileBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Chiqish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero full-screen">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>IT Bilimlar sinovi</h1>
+            <p class="hero-subtitle">600+ test, 12 ta yo'nalish. O'z bilimingizni sinang va natijalarni kuzatib boring</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalUsers">0</span>
+                    <span class="stat-label">Foydalanuvchilar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">600+</span>
+                    <span class="stat-label">Testlar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Bo'limlar</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-large btn-primary" id="heroStartBtn">
+                <i class="fas fa-play"></i> Testni boshlash
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTIONS GRID -->
+    <section id="sections" class="sections">
+        <div class="container">
+            <div class="section-header">
+                <h2>Test bo'limlari</h2>
+                <p>12 xil yo'nalish, har birida 50 tadan test</p>
+            </div>
+            <div class="sections-grid" id="sectionsGrid"></div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz" class="quiz" style="display: none;">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="quiz-header-left">
+                    <h2 id="quizSectionTitle"></h2>
+                    <div class="quiz-progress" id="quizProgress">1/50</div>
+                </div>
+                <div class="quiz-timer" id="quizTimer">15s</div>
+                <button class="btn btn-secondary" id="exitQuizBtn">
+                    <i class="fas fa-times"></i> Chiqish
+                </button>
+            </div>
+            
+            <div class="quiz-body">
+                <div class="question-card">
+                    <h3 id="quizQuestion"></h3>
+                    <div class="options" id="quizOptions"></div>
+                </div>
+            </div>
+            
+            <div class="quiz-footer">
+                <button class="btn btn-outline" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i> Oldingi
+                </button>
+                <button class="btn btn-primary" id="nextBtn" disabled>
+                    Keyingi <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION RESULT MODAL -->
+    <div class="modal" id="sectionResultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> Bo'lim yakunlandi</h2>
+                <button class="close-modal" id="closeSectionResult">&times;</button>
+            </div>
+            <div class="modal-body" id="sectionResultBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="continueToSections">
+                    <i class="fas fa-list"></i> Bo'limlarga qaytish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS SECTION -->
+    <section id="results" class="results">
+        <div class="container">
+            <div class="section-header">
+                <h2>Test natijalari</h2>
+                <p>Barcha foydalanuvchilarning statistikasi</p>
+            </div>
+            
+            <div class="results-filter">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="9.3-guruh">9.3-guruh</button>
+                <button class="filter-btn" data-filter="9.5-guruh">9.5-guruh</button>
+                <button class="filter-btn" data-filter="9.7-guruh">9.7-guruh</button>
+            </div>
+            
+            <div class="results-grid" id="resultsGrid"></div>
+        </div>
+    </section>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-bar"></i> <span id="detailUserName"></span></h2>
+                <button class="close-modal" id="closeDetailModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-stats" id="detailStats"></div>
+                <div class="detail-sections" id="detailSections"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD SECTION -->
+    <section id="leaderboard-section" class="leaderboard">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-trophy"></i> Reyting jadvali</h2>
+                <p>Eng yaxshi natijalar</p>
+            </div>
+            <div class="leaderboard-table" id="leaderboardTable"></div>
+        </div>
+    </section>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+    <!-- Admin panel tugmasi -->
+<div class="admin-fab" id="adminFab">
+    <i class="fas fa-cog"></i>
+</div>
+
+<!-- Admin modal -->
+<div class="modal" id="adminPanelModal">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <h2><i class="fas fa-crown" style="color: gold;"></i> Admin panel</h2>
+            <button class="close-modal" id="closeAdminPanel">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Statistika -->
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <span class="admin-stat-value" id="adminTotalUsers">0</span>
+                        <span class="admin-stat-label">Foydalanuvchilar</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-tasks"></i>
+                    <div>
+                        <span class="admin-stat-value" id="adminTotalResults">0</span>
+                        <span class="admin-stat-label">Natijalar</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <span class="admin-stat-value" id="adminTotalCorrect">0</span>
+                        <span class="admin-stat-label">To'g'ri javoblar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foydalanuvchilar ro'yxati -->
+            <div class="admin-section">
+                <h3><i class="fas fa-list"></i> Foydalanuvchilar ro'yxati</h3>
+                <div class="admin-users-list" id="adminUsersList">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+
+            <!-- Admin tugmalar -->
+            <div class="admin-actions">
+                <button class="btn btn-danger" id="adminClearUsers">
+                    <i class="fas fa-user-slash"></i> Foydalanuvchilarni tozalash
+                </button>
+                <button class="btn btn-danger" id="adminClearResults">
+                    <i class="fas fa-trash-alt"></i> Natijalarni tozalash
+                </button>
+                <button class="btn btn-danger" id="adminClearAll">
+                    <i class="fas fa-bomb"></i> HAMMASINI TOZALASH
+                </button>
+                <button class="btn btn-primary" id="adminRefreshData">
+                    <i class="fas fa-sync-alt"></i> Yangilash
+                </button>
+            </div>
+
+            <!-- Xabar maydoni -->
+            <div class="admin-message" id="adminMessage"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
